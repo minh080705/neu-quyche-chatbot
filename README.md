@@ -4,6 +4,13 @@ Chatbot trả lời câu hỏi của sinh viên về quy chế học vụ Trư�
 
 **Công nghệ:** Python · FastAPI · Google Gemini (LLM + embedding) · NumPy (vector search) · Tavily (tra cứu web) · HTML/JS
 
+## Demo
+
+![Giao diện chatbot: trả lời từ quy chế (Điều 15) và từ website chính thống (học phí)](docs/demo.jpg)
+
+- **Câu 1** – thông tin có trong quy chế → agent gọi `search_regulation`, trích nguồn *Điều 15, trang 14*.
+- **Câu 2** – học phí không có trong quy chế → agent tự chuyển sang `search_web`, trả lời kèm link chinhphu.vn / neu.edu.vn.
+
 ## Vì sao cần RAG?
 
 Nếu hỏi thẳng một LLM "NEU yêu cầu bao nhiêu tín chỉ để tốt nghiệp?", model có thể **bịa** ra một con số nghe rất hợp lý. **RAG (Retrieval-Augmented Generation)** khắc phục việc này: trước khi trả lời, hệ thống tìm đoạn quy chế liên quan, rồi yêu cầu model chỉ trả lời dựa trên đoạn đó.
