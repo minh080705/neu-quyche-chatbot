@@ -20,7 +20,9 @@ Nếu hỏi thẳng một LLM "NEU yêu cầu bao nhiêu tín chỉ để tốt 
  PDF quy chế ──► chia theo "Điều" ──► embedding (vector) ──► lưu chỉ mục
                  └───────────────────────────────────────────────────┘
 
- Câu hỏi ──► Agent (Gemini) ──tự gọi──► search_regulation ──► top 5 đoạn giống nhất
+ Câu hỏi ──► Agent (Gemini) ──tự chọn công cụ──┬─► search_regulation ──► top 5 đoạn quy chế giống nhất
+                    │                           ├─► search_web ──► quy chế top 3 + web chính thống (Tavily)
+                    │                           └─► calculate_gpa ──► tính điểm trung bình
                     │                                              │
                     └──────────── trả lời + trích nguồn ◄──────────┘
 ```
@@ -56,11 +58,16 @@ pip install -r requirements.txt
 
 # 2. Tạo file .env từ mẫu rồi điền GEMINI_API_KEY
 #    (lấy key miễn phí tại https://aistudio.google.com/apikey)
+#    Không bắt buộc: điền TAVILY_API_KEY để bật tra cứu web (xem mục "Tra cứu web")
 copy .env.example .env            # macOS/Linux: cp .env.example .env
 
-# 3. Tạo chỉ mục. Repo đã kèm sẵn chữ OCR trong ocr_cache/ nên KHÔNG phải OCR lại.
-#    (Chỉ khi thêm PDF scan mới mới cần OCR; xem mục "OCR" bên dưới.)
+# 3. Tạo chỉ mục. Repo đã kèm sẵn chữ OCR trong ocr_cache/ nên KHÔNG phải OCR lại
+#    và KHÔNG cần cài Tesseract. Mất ~1-2 phút vì gói miễn phí giới hạn 100 lượt embedding/phút.
 python -m app.ingest
+
+# (Không bắt buộc) kiểm tra
+python -m pytest                  # 23 test, không gọi API
+python -m eval.evaluate_retrieval # đo độ chính xác phần tìm kiếm
 
 # 4. Chạy server
 uvicorn app.main:app --reload

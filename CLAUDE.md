@@ -19,16 +19,15 @@ Khóa VI – Đợt 2, **hạn nộp hồ sơ 23:59 ngày 17/12/2026**. Link Git
   (gitignore), dữ liệu tiếng Việt ở `tessdata/vie.traineddata` (gitignore).
 - Regex chia đoạn nhận cả `**Điều X.**` (OCR in đậm) và `Phụ lục X` (trang 31–51 là phụ lục).
 
-## Việc cần làm tiếp
-1. Tạo venv, `pip install -r requirements.txt`.
-2. Tạo `.env` từ `.env.example`, điền `GEMINI_API_KEY` (lấy tại https://aistudio.google.com/apikey).
-3. Bỏ PDF quy chế vào `data/`, chạy `python -m app.ingest`.
-   - Nếu PDF là bản scan (không trích được chữ) → cần thêm bước OCR.
-   - Kiểm tra `index/chunks.json`: các đoạn có được gán đúng "Điều X" không.
-4. `uvicorn app.main:app --reload`, thử các câu hỏi mẫu trong README.
-   - Nếu lỗi tên model → sửa `CHAT_MODEL` / `EMBED_MODEL` trong `.env` theo tên model hiện hành.
-5. `git init`, tạo repo public trên GitHub, push. Kiểm tra `.env` KHÔNG bị commit (đã có trong `.gitignore`).
-6. (Nếu còn thời gian) thêm ảnh chụp màn hình demo vào README.
+## Đã xong
+- Repo public: https://github.com/minh080705/neu-quyche-chatbot (nhánh `main` là bản nộp).
+- Chạy end-to-end với Gemini thật, có ảnh demo, bộ đánh giá retrieval, 23 test, tra cứu web (Tavily).
+- Đã kiểm tra cài từ bản clone sạch theo README: chạy được, không cần Tesseract nhờ `ocr_cache/`.
+
+## Việc còn lại
+1. Sau khi nộp hồ sơ: tạo API key Gemini mới, xoá key cũ (key cũ từng bị dán vào chat).
+2. Soát tay chữ OCR các trang dùng Tesseract (3, 6, 9, 15–18, 21–22, 26–30), nhất là bảng IELTS ở Điều 19.
+3. Trước khi đổi cách chia đoạn/embedding: chạy `python -m eval.evaluate_retrieval` trước và sau để so sánh.
 
 ## Cấu trúc
 - `app/ingest.py`: đọc PDF/TXT → chia theo "Điều" → embedding → lưu `index/`
@@ -40,7 +39,7 @@ Khóa VI – Đợt 2, **hạn nộp hồ sơ 23:59 ngày 17/12/2026**. Link Git
   Google Search grounding của Gemini bị 429 với key miễn phí nên không dùng.
 - `search_web` luôn tra quy chế trước (top-3) rồi mới tra web — ép thứ tự ưu tiên bằng code vì model hay bỏ qua prompt.
 - `eval/`: 25 câu hỏi + script đo Hit@k/MRR (`python -m eval.evaluate_retrieval`); hiện Hit@1 92%, Hit@5 100%.
-- `tests/`: 12 unit test không gọi API (`python -m pytest`).
+- `tests/`: 23 test không gọi API (agent được giả lập) (`python -m pytest`).
 - `app/main.py`: FastAPI (`/`, `/chat`, `/reset`)
 - `static/index.html`: giao diện chat
 

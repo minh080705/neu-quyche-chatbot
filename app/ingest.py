@@ -31,7 +31,7 @@ def read_documents(data_dir: Path) -> list[dict]:
             texts = [page.extract_text() or "" for page in reader.pages]
             if not any(t.strip() for t in texts):
                 # Không trích được chữ nào -> PDF bản scan -> cần OCR
-                print(f"{path.name} là bản scan, đang OCR bằng Gemini...")
+                print(f"{path.name} là bản scan -> lấy chữ bằng OCR (dùng lại ocr_cache/ nếu đã có)")
                 texts = ocr_pdf(path)
             for i, text in enumerate(texts, start=1):
                 if text.strip():
