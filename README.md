@@ -107,6 +107,9 @@ Phân tích:
   (quy đổi ECTS, cũng nói nhiều về tín chỉ và giờ học) chen lên, đáp án đúng nằm ở vị trí 2–3.
 - Ban đầu câu IELTS bị tính sai vì bộ đáp án thiếu Điều 19 ("Chuẩn đầu ra về ngoại ngữ") — lỗi của
   **người gán nhãn**, không phải của retriever. Bài học: bộ đáp án cũng cần được kiểm tra.
+- **Thí nghiệm không thành công (đã hoàn tác):** gắn tiêu đề Điều vào đầu các đoạn bị tách khỏi tiêu đề
+  (Điều dài hoặc kéo sang trang sau). Kết quả: Hit@1 và MRR không đổi, Hit@3 **giảm** 100% → 96%,
+  nên giữ cách chia đoạn cũ cho đơn giản.
 - Vì Hit@5 đã 100% nên **chưa cần** hybrid search (BM25). Nếu thêm nhiều văn bản, cần mở rộng bộ câu hỏi và đo lại.
 
 **Hạn chế của phép đo:** 25 câu là ít, và người viết câu hỏi đã đọc văn bản nên kết quả có thể lạc quan hơn
@@ -133,12 +136,14 @@ Không có key thì chatbot vẫn chạy bình thường, chỉ tắt phần tra
 ## Kiểm thử
 
 ```bash
-python -m pytest     # 12 unit test, không gọi API, chạy ~2 giây
+python -m pytest     # 23 test, không gọi API (agent được giả lập), chạy ~2 giây
 ```
 
 Kiểm tra các phần logic dễ sai: nhận dạng tiêu đề "Điều"/"Phụ lục" (kể cả khi OCR in đậm, và không nhận
 nhầm câu dẫn chiếu "theo Điều 5..."), cắt đoạn có chồng lấn, mang "Điều" sang trang sau, tính GPA,
-lọc domain giả mạo (`neu.edu.vn.evil.com`), hàm chấm điểm của bộ đánh giá.
+lọc domain giả mạo (`neu.edu.vn.evil.com`), hàm chấm điểm của bộ đánh giá; API (câu hỏi rỗng/quá dài,
+lỗi cấu hình, lỗi bất ngờ không lộ chi tiết nội bộ, giới hạn số session). Mỗi lỗi tìm được khi tự review
+đều có 1 test hồi quy, đã kiểm chứng test **fail trên code cũ** và pass trên code mới.
 
 ## Đảm bảo "quy chế trước, web sau" bằng code
 

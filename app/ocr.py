@@ -45,12 +45,15 @@ def _page_as_pdf(reader: PdfReader, index: int) -> bytes:
 
 
 def _ocr_gemini(pdf_bytes: bytes) -> str | None:
-    """Trả về chữ của trang, hoặc None nếu Gemini từ chối (RECITATION)."""
+    """Trả về chữ của trang, hoặc None nếu Gemini không chép trọn được trang
+    (từ chối vì RECITATION, bị chặn, hoặc bị cắt giữa chừng)."""
     models = list(dict.fromkeys([config.OCR_MODEL, config.CHAT_MODEL]))
-    for attempt in range(6):
+    client = get_client()  # lấy ngoài try: thiếu API key thì báo lỗi ngay, không thử lại
+    attempts = 6
+    for attempt in range(attempts):
         model = models[attempt % len(models)]
         try:
-            resp = get_client().models.generate_content(
+            resp = client.models.generate_content(
                 model=model,
                 contents=[
                     types.Part.from_bytes(data=pdf_bytes, mime_type="application/pdf"),
@@ -59,16 +62,20 @@ def _ocr_gemini(pdf_bytes: bytes) -> str | None:
                 config=types.GenerateContentConfig(temperature=0),
             )
         except errors.APIError as e:
-            if e.code not in (429, 500, 503):  # lỗi khác (sai key...) -> dừng luôn
+            if e.code != 429 and e.code < 500:  # lỗi khác (sai key, sai model...) -> dừng luôn
                 raise
             reason = f"lỗi {e.code}"
         except Exception as e:  # lỗi mạng tạm thời (mất kết nối, timeout...)
             reason = type(e).__name__
         else:
             finish = resp.candidates[0].finish_reason if resp.candidates else None
-            if finish == types.FinishReason.RECITATION:
+            if finish not in (None, types.FinishReason.STOP):
+                # RECITATION, SAFETY, MAX_TOKENS...: chữ thiếu hoặc rỗng -> KHÔNG được coi là kết quả
+                print(f"    Gemini dừng vì {finish}")
                 return None
             return (resp.text or "").strip()
+        if attempt == attempts - 1:
+            break
         wait = 5 * (attempt + 1)
         print(f"    {model}: {reason}, chờ {wait}s rồi thử lại...")
         time.sleep(wait)
@@ -85,16 +92,21 @@ def _find_tesseract() -> str | None:
     return next((c for c in candidates if c and Path(c).exists()), None)
 
 
-def _page_image(reader: PdfReader, index: int) -> bytes:
-    """Lấy ảnh scan (JPEG) nằm bên trong trang PDF."""
-    xobjects = reader.pages[index]["/Resources"]["/XObject"]
+def _page_image(reader: PdfReader, index: int) -> bytes | None:
+    """Lấy ảnh scan JPEG nằm bên trong trang PDF; None nếu trang không có ảnh JPEG."""
+    resources = reader.pages[index].get("/Resources") or {}
+    xobjects = resources.get("/XObject") or {}
     images = [x.get_object() for x in xobjects.values()]
-    return max(images, key=lambda o: len(o._data))._data  # ảnh lớn nhất = ảnh cả trang
+    # Chỉ lấy ảnh nén JPEG (DCTDecode): dữ liệu thô của nó chính là một file .jpg hợp lệ
+    jpegs = [o for o in images if o.get("/Subtype") == "/Image" and "/DCTDecode" in str(o.get("/Filter"))]
+    if not jpegs:
+        return None
+    return max(jpegs, key=lambda o: len(o._data))._data  # ảnh lớn nhất = ảnh cả trang
 
 
-def _ocr_tesseract(image: bytes) -> str | None:
+def _ocr_tesseract(image: bytes | None) -> str | None:
     exe = _find_tesseract()
-    if not exe:
+    if not exe or image is None:
         return None
     env = dict(os.environ)
     if (config.ROOT_DIR / "tessdata" / "vie.traineddata").exists():
@@ -102,8 +114,12 @@ def _ocr_tesseract(image: bytes) -> str | None:
     with tempfile.TemporaryDirectory() as tmp:
         img = Path(tmp) / "page.jpg"
         img.write_bytes(image)
-        out = subprocess.run([exe, str(img), "stdout", "-l", "vie"],
-                             capture_output=True, env=env)
+        try:
+            out = subprocess.run([exe, str(img), "stdout", "-l", "vie"],
+                                 capture_output=True, env=env, timeout=180)
+        except subprocess.TimeoutExpired:
+            print("    Tesseract chạy quá 3 phút, bỏ qua trang này")
+            return None
     if out.returncode != 0:
         print("    Tesseract lỗi:", out.stderr.decode("utf-8", "ignore")[:200])
         return None
