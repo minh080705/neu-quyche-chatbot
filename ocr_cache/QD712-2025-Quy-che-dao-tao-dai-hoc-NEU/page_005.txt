@@ -1,0 +1,31 @@
+a) Học phần là một tập hợp hoạt động giảng dạy và học tập được thiết kế nhằm thực hiện một số mục tiêu học tập cụ thể, trang bị cho người học những kiến thức, kỹ năng thuộc một phạm vi chuyên môn hẹp trong chương trình đào tạo. Một học phần thông thường được tổ chức giảng dạy, học tập trong một kỳ;
+
+b) Mỗi học phần trong chương trình đào tạo của Đại học có khối lượng 3 tín chỉ, một số học phần đặc thù có thể nhiều hoặc ít hơn 3 tín chỉ;
+
+c) Đề cương chi tiết học phần phản ánh số lượng tín chỉ, điều kiện tiên quyết (nếu có), mục tiêu và chuẩn đầu ra của học phần và của chương trình đào tạo; nội dung, phương pháp dạy học, đánh giá học phần; giáo trình, bài giảng, tài liệu tham khảo và điều kiện thí nghiệm, thực hành, thực tập phục vụ học phần.
+
+3. Các loại học phần:
+
+a) Học phần bắt buộc: là học phần chứa đựng những nội dung kiến thức chính yếu của mỗi chương trình và bắt buộc sinh viên phải tích luỹ;
+
+b) Học phần tự chọn: là học phần chứa đựng những nội dung kiến thức cần thiết, sinh viên chọn theo hướng dẫn của Đại học nhằm đa dạng hoá hướng chuyên môn để tích luỹ đủ số học phần và tín chỉ theo quy định của chương trình đào tạo.
+
+c) Học phần tương đương và học phần thay thế:
+
+- Học phần tương đương là các học phần thuộc cùng khối/nhóm kiến thức và cùng số tín chỉ trong các chương trình đào tạo cùng ngành hoặc cùng nhóm ngành, cùng lĩnh vực tương ứng có thể thay thế nhau;
+
+- Học phần thay thế là học phần tương đương với học phần trong các chương trình đào tạo cùng ngành hoặc cùng nhóm ngành, cùng lĩnh vực nhưng không còn được giảng dạy hoặc đã cập nhật, thay đổi.
+
+Điều 4. Phương thức tổ chức đào tạo
+
+Đại học áp dụng phương thức tổ chức đào tạo theo tín chỉ thống nhất cho tất cả các khóa học của hình thức đào tạo chính quy và hình thức đào tạo vừa làm vừa học. Cụ thể:
+
+a) Tổ chức đào tạo theo từng lớp học phần, cho phép sinh viên tích lũy tín chỉ của từng học phần và thực hiện chương trình đào tạo theo kế hoạch học tập của cá nhân, phù hợp với kế hoạch giảng dạy của Đại học;
+
+b) Sinh viên không đạt một học phần bắt buộc sẽ phải học lại học phần đó hoặc học một học phần tương đương theo quy định trong chương trình đào tạo, hoặc học một học phần thay thế nếu học phần đó không còn được giảng dạy;
+
+c) Sinh viên không đạt một học phần tự chọn sẽ phải học lại học phần đó hoặc có thể chọn học một học phần tự chọn khác theo quy định trong chương trình đào tạo.
+
+Điều 5. Hình thức đào tạo
+
+1. Đào tạo chính quy:

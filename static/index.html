@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý quy chế học vụ NEU</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; color: #1d2330; }
+  main { max-width: 760px; margin: 0 auto; height: 100vh; display: flex; flex-direction: column; padding: 16px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  h1 { font-size: 1.15rem; margin: 0; }
+  #log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px; }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.5; white-space: pre-wrap; }
+  .user { align-self: flex-end; background: #1a5fb4; color: #fff; }
+  .bot  { align-self: flex-start; background: #fff; border: 1px solid #dde1e7; }
+  .hint { color: #6b7280; font-size: .9rem; text-align: center; margin: auto 0; }
+  form { display: flex; gap: 8px; margin-top: 12px; }
+  input { flex: 1; padding: 12px; border: 1px solid #cfd5dd; border-radius: 10px; font-size: 1rem; }
+  button { padding: 0 18px; border: 0; border-radius: 10px; background: #1a5fb4; color: #fff; font-size: 1rem; cursor: pointer; }
+  button.ghost { background: transparent; color: #1a5fb4; padding: 6px 10px; }
+  button:disabled { opacity: .5; cursor: wait; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Trợ lý quy chế học vụ NEU</h1>
+    <button class="ghost" id="reset">Cuộc trò chuyện mới</button>
+  </header>
+  <div id="log">
+    <p class="hint">Thử hỏi: "Điều kiện để được xét tốt nghiệp là gì?"</p>
+  </div>
+  <form id="form">
+    <input id="input" placeholder="Nhập câu hỏi về quy chế..." autocomplete="off">
+    <button id="send">Gửi</button>
+  </form>
+</main>
+<script>
+  const log = document.getElementById('log');
+  const form = document.getElementById('form');
+  const input = document.getElementById('input');
+  const send = document.getElementById('send');
+  let sessionId = crypto.randomUUID();
+
+  function add(text, cls) {
+    log.querySelector('.hint')?.remove();
+    const div = document.createElement('div');
+    div.className = 'msg ' + cls;
+    div.textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return div;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    add(message, 'user');
+    input.value = '';
+    send.disabled = true;
+    const pending = add('Đang tra cứu...', 'bot');
+    try {
+      const res = await fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sessionId, message })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        // Thoát ký tự HTML trước (chống chèn mã), rồi mới đổi **chữ** thành chữ đậm
+        const safe = data.answer.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        pending.innerHTML = safe.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+      } else {
+        pending.textContent = 'Lỗi: ' + data.detail;
+      }
+    } catch (err) {
+      pending.textContent = 'Không kết nối được tới server.';
+    }
+    send.disabled = false;
+    input.focus();
+  });
+
+  document.getElementById('reset').addEventListener('click', async () => {
+    await fetch('/reset', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: sessionId, message: '' })
+    });
+    sessionId = crypto.randomUUID();
+    log.innerHTML = '<p class="hint">Đã bắt đầu cuộc trò chuyện mới.</p>';
+  });
+</script>
+</body>
+</html>

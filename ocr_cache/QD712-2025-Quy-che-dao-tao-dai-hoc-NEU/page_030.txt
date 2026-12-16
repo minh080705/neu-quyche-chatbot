@@ -1,0 +1,61 @@
+28
+
+4.1. Các bước tính quy đối tín chỉ tương đương
+
+lu
+
+- Bước 1: Xác định tổng số giờ sinh viên cần phải học tập đề hoàn thành 01 tín chỉ của Đại
+
+học Kinh tế Quốc dân.
+
+- Bước 2: Xác định tổng số giờ sinh viên cần phải học tập đề hoàn thành 01 tín chỉ của các
+
+trường đại học ở Châu Âu hoặc một quốc gia khác có sử dụng hệ thống chuyển đổi tín chỉ tương
+
+đương theo ECTS cần quy đổi.
+
+- Bước 3: Tính quy đồi tín chỉ tương đương giữa Đại học Kinh tế Quốc dân và các trường
+
+đại học ở Châu Âu hoặc một quốc gia khác có sử dụng hệ thống chuyển đồi tín chỉ tương đương
+theo ECTS theo thời lượng học tập của sinh viên.
+
+4.22. Quy đồi tín chỉ tương đương giữa Đại học Kinh tế Quốc dân sang Hệ thống chuyển
+đổi và tích lñy tín chỉ Châu Âu (ECTS)
+* Công thức quy đôi như sau:
+Tổng số giờ của 01TC tại ĐHKTQD
+
+II
+
+Tổng số giờ của 01TC tại quốc gia cần quy đồi
+
+* Quy đồi tín chỉ tương đương với một số quốc gia tại Châu Âu
+
+Số tín chỉ ECTS
+tương đương với quộc gia
+
+cân quy đôi
+
+Nước quy đổi
+
+Số tín chỉ quy đổi
+
+(ECTS)
+Đại học Kinh tế Quốc dân Ï Vượng quốc Anh 47,5/10 = 4,75
+ˆ 2 dự, M
+01 (một) tín chỉ lý thuyêt Đức, Pháp, Bi, Hungary 47.5/30 = 1,58
+(47,5 giờ, 60 phút) - -
+Áo, Italia, Tây Ban Nha 47,525 = 1,9
+Phần Lan 47,5/27 = 1,76
+Hà Lan, Bồ Đào Nha 47,5/28= 1,7
+Số tín chỉ quy đổi
+Nước quy đổi
+quyẾø (ECTS)
+Đại học Kinh tế Quốc dân Ï Vương quốc Anh 60/10 = 6,0
+91 (một tín chỉ thực hành | bạc pháp, Bi, Hungary 60/30 = 2,0
+(60 giờ, 60 phút) - Ễ
+Áo, Italia, Tây Ban Nha 60/25 =2,4
+Phần Lan 60/27 = 2,22
+
+Hà Lan, Bồ Đào Nha
+
+60/28 =2,14

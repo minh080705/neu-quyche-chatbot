@@ -1,0 +1,35 @@
+**Điều 13. Học lại, thi lại, học cải thiện điểm**
+1. Sinh viên có học phần bị điểm F được thi lại 01 (một) lần ở kỳ thi phụ kế tiếp,
+nếu không đạt phải đăng ký học lại học phần đó hoặc học phần tương đương hoặc học phần
+thay thế ở một trong các học kỳ tiếp theo cho đến khi đạt điểm D trở lên nhưng chỉ giới
+hạn ở mức C+. Điểm lần học cuối là điểm chính thức của học phần.
+2. Ngoài trường hợp quy định tại khoản 1 của Điều này, sinh viên được quyền đăng
+ký học lại hoặc học đổi sang học phần khác đối với các học phần đạt điểm D, D+ để cải
+thiện điểm trung bình tích lũy. Khi đăng ký học lại học phần để cải thiện điểm, sinh viên
+được bảo lưu điểm điểm chuyên cần và điểm đánh giá quá trình và được lấy điểm cao nhất
+trong các lần thi nhưng chỉ giới hạn ở mức điểm C+ và được bảo lưu điểm lần trước nếu
+điểm thi lần sau thấp hơn.
+3. Tùy theo tình hình thực tế, Đại học có thể tổ chức kỳ thi phụ sau mỗi kỳ thi của
+học kỳ chính để sinh viên thi bù, thi lại và cho phép sinh viên có học phần đạt điểm D, D+
+được thi lại để cải thiện điểm. Điểm học phần của sinh viên sau khi thi lại, thi cải thiện
+điểm chỉ giới hạn ở mức điểm C+ và được bảo lưu điểm lần trước nếu điểm thi lần sau thấp
+hơn.
+4. Sinh viên chỉ được thi lại, thi bù, thi cải thiện điểm mỗi học phần 01 lần trong
+thời gian kế hoạch đào tạo chuẩn.
+5. Sinh viên chỉ được học cải thiện điểm và thi cải thiện điểm các học phần trong
+thời gian kế hoạch đào tạo chuẩn.
+**Điều 14. Đánh giá kết quả học tập theo học kỳ, năm học**
+1. Cách tính điểm trung bình:
+a) Để tính điểm trung bình học kỳ, điểm trung bình năm học và điểm trung bình tích
+lũy, mức điểm chữ của mỗi học phần phải được quy đổi qua điểm số thang điểm 4 như
+khoản 2 Điều 11 của Quy chế này;
+b) Điểm trung bình học kỳ, điểm trung bình năm học và điểm trung bình tích lũy
+được tính theo công thức sau và được làm tròn đến hai chữ số thập phân:
+
+$$A = \frac{\sum_{i=1}^{n} a_i \times n_i}{\sum_{i=1}^{n} n_i}$$
+
+Trong đó:
+A là điểm trung bình học kỳ, điểm trung bình năm học hoặc điểm trung bình tích
+lũy;
+$a_i$ là điểm của học phần thứ i, theo thang điểm 4;
+$n_i$ là số tín chỉ của học phần thứ i;

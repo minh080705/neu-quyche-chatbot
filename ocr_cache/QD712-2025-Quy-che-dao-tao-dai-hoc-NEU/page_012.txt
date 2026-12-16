@@ -1,0 +1,17 @@
+X: Điểm chưa hoàn thiện do chưa đủ dữ liệu;
+R: Điểm học phần được miễn học và công nhận tín chỉ.
+Điều 12. Thi kết thúc học phần, chấm thi
+1. Thi kết thúc học phần:
+a) Cuối mỗi học kỳ, Đại học tổ chức một kỳ thi kết thúc học phần. Sinh viên được dự thi kết thúc học phần khi: (i) Điểm chuyên cần đạt từ 5 điểm trở lên; (ii) Đáp ứng các điều kiện trong đề cương chi tiết học phần;
+b) Thời gian dành cho ôn thi các học phần tỷ lệ thuận với tổng số tín chỉ của các học phần đó, ít nhất là 1/2 ngày cho một tín chỉ.
+2. Đề thi, hình thức thi, chấm thi:
+a) Đề thi kết thúc học phần phải phù hợp với nội dung và chuẩn đầu ra của học phần quy định trong đề cương chi tiết học phần; việc tổ chức ra đề thi hoặc được lấy từ ngân hàng đề thi hoặc được thực hiện theo quy định của Đại học;
+b) Hình thức thi kết thúc học phần có thể là thi trắc nghiệm hoặc tự luận, hoặc kết hợp giữa các hình thức này;
+c) Việc chấm thi kết thúc học phần phải do hai giảng viên đảm nhiệm;
+d) Điểm thi vấn đáp (nếu có) phải được công bố công khai sau mỗi buổi thi; trong trường hợp hai giảng viên chấm thi vấn đáp không thống nhất được điểm chấm thì Trưởng Khoa/Viện xử lý và quyết định;
+đ) Điểm thành phần và điểm học phần được ghi vào bảng điểm học phần theo mẫu của Đại học và gửi bản gốc về bộ phận quản lý đào tạo để lưu trữ chậm nhất một tuần sau khi kết thúc chấm thi học phần;
+e) Sinh viên vắng mặt trong buổi thi không có lý do chính đáng phải nhận điểm 0 (không); sinh viên vắng mặt có lý do chính đáng được thi bù ở đợt thi kế tiếp và được tính điểm lần đầu.
+3. Khiếu nại điểm và xem lại kết quả bài thi học phần:
+a) Đối với điểm chuyên cần và điểm đánh giá quá trình, sinh viên khiếu nại trực tiếp với giảng viên giảng dạy học phần;
+b) Đối với điểm thi kết thúc học phần, sinh viên có thể đề nghị xem lại kết quả bài thi kết thúc học phần theo quy định của Đại học;
+c) Đối với điểm thông báo trên mạng quản lý đào tạo, sinh viên đề nghị bộ phận quản lý đào tạo kiểm tra đối chiếu với bảng điểm gốc trong thời gian không quá 06 tháng kể từ ngày thi.

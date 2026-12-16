@@ -1,0 +1,19 @@
+Phụ lục 1: Quy trình xây dựng thời khóa biểu từng học kỳ cho toàn Đại học
+
+1. Căn cứ xây dựng
+- Quy chế, quy định về đào tạo hiện hành;
+- Kế hoạch giảng dạy của các CTĐT hiện hành;
+- Kế hoạch đào tạo năm học hiện hành;
+- Nguồn nhân lực và cơ sở vật chất (giảng viên/giảng đường);
+- Kết quả phân tích, khảo sát nhu cầu của người học (sinh viên/học viên).
+
+2. Quy trình (các bước tiến hành)
+
+| Bước | Nội dung | Trước khi bắt đầu học kỳ |
+| :---: | :--- | :---: |
+| 1 | Căn cứ vào Kế hoạch đào tạo năm, Đại học thông báo về việc xây dựng thời khóa biểu cho học kỳ tiếp theo. | 10 tuần |
+| 2 | Các đơn vị, bộ phận quản lý đào tạo căn cứ vào Kế hoạch đào tạo năm, thông báo của Đại học (đã nêu ở mục 1) triển khai xây dựng TKB dự kiến của đơn vị và gửi về phòng Quản lý đào tạo (qua email) (sau 02 tuần). | 08 tuần |
+| 3 | Phòng QLĐT tổng hợp, xây dựng TKB dự kiến cho toàn Đại học $\rightarrow$ gửi cho các đơn vị, bộ phận QLĐT, các Trường, Khoa/Viện để phân công giảng viên giảng dạy trên phần mềm $\rightarrow$ các đơn vị, bộ phận QLĐT, các Trường, Khoa/Viện gửi lại cho phòng QLĐT (sau 01 tuần). | 06 tuần |
+| 4 | Căn cứ vào phản hồi của đơn vị, bộ phận QLĐT, các Trường, Khoa/Viện $\rightarrow$ Phòng QLĐT xây dựng TKB chính thức $\rightarrow$ ban hành thông báo toàn Đại học (đơn vị, bộ phận QLĐT, các Trường, Khoa/Viện, sinh viên, học viên);<br>Phòng QLĐT triển khai cho sinh viên ĐHCQ tiêu chuẩn đăng ký thêm hoặc hủy bớt học phần theo quy định (trong 01 tuần). | 05 tuần |
+| 5 | Phòng QLĐT cập nhật, điều chỉnh TKB, thông báo các lớp học phần bị hủy, đồng thời cho SV ĐHCQ tiêu chuẩn đăng ký bổ sung vào các lớp đã mở còn quy mô cho phép (trong 01 tuần). | 04 tuần |
+| 6 | Công bố TKB chính thức toàn Đại học | 02 tuần |

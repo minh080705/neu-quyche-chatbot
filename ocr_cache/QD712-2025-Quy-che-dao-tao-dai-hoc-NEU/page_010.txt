@@ -1,0 +1,17 @@
+bao gồm: phần mềm tổ chức dạy học trực tuyến trực tiếp; hệ thống quản lý học tập trực tuyến; hệ thống quản lý nội dung học tập trực tuyến.
+3. Tổng thời lượng dạy học trực tuyến không quá 30% tổng khối lượng của chương trình đào tạo.
+4. Hoạt động dạy học trực tuyến được thực hiện theo thời khóa biểu học kỳ nội dung dạy học theo đề cương chi tiết học phần được phê duyệt.
+5. Học liệu dạy học trực tuyến được xây dựng theo quy định của Đại học, được Khoa/Viện quản lý môn học/học phần thông qua và Giám đốc phê duyệt.
+6. Kiểm tra, đánh giá trong dạy học trực tuyến thực hiện theo quy định tại đề cương chi tiết mỗi học phần; trong đó điểm đánh giá bằng hình thức trực tuyến chiếm không quá 50% điểm học phần. Trường hợp đặc biệt thực hiện theo hướng dẫn của Bộ Giáo dục và Đào tạo và Đại học.
+7. Trách nhiệm của các đơn vị và cá nhân: các đơn vị quản lý đào tạo, Trường, Khoa/Viện đào tạo, các đơn vị thuộc, trực thuộc Đại học; giảng viên, viên chức, nhân viên và sinh viên thực hiện dạy học trực tuyến và các việc liên quan theo chức năng, nhiệm vụ được giao. Trong đó:
+a) Trung tâm Ứng dụng công nghệ thông tin có trách nhiệm mở các lớp học trực tuyến trên hệ thống quản lý học tập trực tuyến theo thời khóa biểu; phối hợp với các đơn vị quản lý đào tạo trong tổ chức và quản lý dạy học trực tuyến; tổ chức quản lý và lưu trữ dữ liệu dạy học trực tuyến.
+b) Giảng viên dạy học trực tuyến thực hiện các hoạt động chính sau: tổ chức giờ học trực tuyến theo thời khóa biểu để giảng bài và hướng dẫn sinh viên học tập; giao nhiệm vụ học tập và kiểm tra, đánh giá kết quả học tập của sinh viên; theo dõi và hỗ trợ sinh viên khai thác nội dung học tập từ học liệu dạy học trực tuyến; tư vấn, hỗ trợ, trả lời câu hỏi và giải đáp thắc mắc của sinh viên.
+c) Sinh viên học tập trực tuyến thực hiện các hoạt động chính sau: tham dự giờ học trực tuyến theo thời khóa biểu do giảng viên tổ chức; thực hiện các hoạt động học tập và kiểm tra, đánh giá theo yêu cầu của giảng viên; khai thác nội dung học tập từ học liệu dạy học trực tuyến; tham gia thảo luận trong giờ học trực tuyến.
+8. Đối với hệ đại học chính quy, việc tổ chức dạy học trực tuyến chỉ được thực hiện khi Đại học thống nhất triển khai và thông báo cụ thể theo từng học kỳ, đợt học.
+
+Chương III
+ĐÁNH GIÁ KẾT QUẢ HỌC TẬP VÀ CẤP BẰNG TỐT NGHIỆP
+
+Điều 11. Đánh giá và tính điểm học phần
+1. Đánh giá học phần
+a) Đối với mỗi học phần, sinh viên được đánh giá qua 03 (ba) điểm thành phần, đối với các học phần có khối lượng nhỏ hơn 02 tín chỉ có thể chỉ có 01 (một) điểm đánh giá.

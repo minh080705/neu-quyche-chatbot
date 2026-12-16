@@ -1,0 +1,6 @@
+google-genai>=1.0
+fastapi
+uvicorn
+pypdf
+numpy
+python-dotenv

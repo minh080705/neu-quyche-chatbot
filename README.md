@@ -1,0 +1,91 @@
+# Trợ lý quy chế học vụ NEU (RAG + AI Agent)
+
+Chatbot trả lời câu hỏi của sinh viên về quy chế học vụ Trường Đại học Kinh tế Quốc dân. Câu trả lời dựa trên văn bản quy chế thật và **trích dẫn nguồn** (Điều mấy, trang mấy) để sinh viên tự kiểm tra lại.
+
+**Công nghệ:** Python · FastAPI · Google Gemini (LLM + embedding) · NumPy (vector search) · HTML/JS
+
+## Vì sao cần RAG?
+
+Nếu hỏi thẳng một LLM "NEU yêu cầu bao nhiêu tín chỉ để tốt nghiệp?", model có thể **bịa** ra một con số nghe rất hợp lý. **RAG (Retrieval-Augmented Generation)** khắc phục việc này: trước khi trả lời, hệ thống tìm đoạn quy chế liên quan, rồi yêu cầu model chỉ trả lời dựa trên đoạn đó.
+
+```
+                 ┌──────────── (1) Chuẩn bị, chạy 1 lần ────────────┐
+ PDF quy chế ──► chia theo "Điều" ──► embedding (vector) ──► lưu chỉ mục
+                 └───────────────────────────────────────────────────┘
+
+ Câu hỏi ──► Agent (Gemini) ──tự gọi──► search_regulation ──► top 5 đoạn giống nhất
+                    │                                              │
+                    └──────────── trả lời + trích nguồn ◄──────────┘
+```
+
+## Kiến trúc
+
+| File | Vai trò |
+|---|---|
+| `app/ingest.py` | Đọc PDF/TXT, **chia nhỏ theo từng "Điều"** (Điều nào dài thì cắt tiếp, có phần chồng lấn), tạo embedding, lưu chỉ mục |
+| `app/ocr.py` | PDF quy chế là **bản scan** (chỉ có ảnh) → dùng Gemini đọc chữ từng trang (OCR), lưu vào `ocr_cache/` để không phải OCR lại |
+| `app/embeddings.py` | Gọi Gemini để biến văn bản thành vector, chuẩn hóa vector |
+| `app/retriever.py` | Tìm kiếm ngữ nghĩa bằng cosine similarity (NumPy) |
+| `app/agent.py` | AI Agent với 2 công cụ: `search_regulation` (RAG) và `calculate_gpa` (tính điểm TB theo tín chỉ). Model **tự quyết định** gọi công cụ nào |
+| `app/main.py` | REST API FastAPI: `POST /chat`, `POST /reset` |
+| `static/index.html` | Giao diện chat |
+
+Một số quyết định thiết kế:
+- **Chia theo "Điều"** thay vì cắt đều theo số ký tự, để mỗi đoạn giữ trọn ý và trích dẫn được chính xác.
+- **Chống bịa (hallucination):** system prompt bắt model chỉ dùng nội dung tìm được, ghi nguồn, và nói rõ "không tìm thấy" khi tài liệu không có thông tin.
+- **OCR bằng chính LLM:** văn bản gốc (QĐ 712/QĐ-ĐHKTQD ngày 03/06/2025) là PDF scan 51 trang. Thay vì cài Tesseract, mỗi trang được gửi cho Gemini để chép lại nguyên văn, giữ số trang để trích nguồn.
+- **Không dùng vector database** vì một bộ quy chế chỉ có vài trăm đoạn, NumPy là đủ nhanh và dễ hiểu. Khi dữ liệu lớn hơn có thể thay bằng ChromaDB hoặc FAISS.
+
+## Cài đặt và chạy
+
+Yêu cầu: Python 3.10 trở lên.
+
+```bash
+# 1. Cài thư viện
+python -m venv .venv
+.venv\Scripts\activate            # Windows (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+
+# 2. Tạo file .env từ mẫu rồi điền GEMINI_API_KEY
+#    (lấy key miễn phí tại https://aistudio.google.com/apikey)
+copy .env.example .env            # macOS/Linux: cp .env.example .env
+
+# 3. Tạo chỉ mục. Repo đã kèm sẵn chữ OCR trong ocr_cache/ nên KHÔNG phải OCR lại.
+#    (Chỉ khi thêm PDF scan mới mới cần OCR; xem mục "OCR" bên dưới.)
+python -m app.ingest
+
+# 4. Chạy server
+uvicorn app.main:app --reload
+```
+
+Mở http://127.0.0.1:8000 để chat, hoặc http://127.0.0.1:8000/docs để thử API.
+
+> Nếu gặp lỗi tên model không tồn tại, vào Google AI Studio xem tên model hiện hành rồi sửa `CHAT_MODEL` / `EMBED_MODEL` trong `.env`.
+
+## OCR cho PDF bản scan
+
+Văn bản quy chế gốc là PDF scan (chỉ có ảnh). `app/ocr.py` xử lý theo 2 lớp:
+
+1. **Gemini** đọc từng trang (chất lượng tốt, giữ cấu trúc "Điều X").
+2. Với trang Gemini từ chối (`finish_reason = RECITATION` – bộ lọc chặn chép nguyên văn văn bản
+   đã có trên mạng, ví dụ đoạn trùng Thông tư 08/2021 của Bộ GD&ĐT), dùng **Tesseract** chạy trên máy.
+
+Cài Tesseract (chỉ cần khi OCR tài liệu mới):
+
+```powershell
+winget install --id UB-Mannheim.TesseractOCR -e
+mkdir tessdata
+curl.exe -L -o tessdata/vie.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/main/vie.traineddata
+```
+
+## Câu hỏi mẫu
+
+- Điều kiện để được xét tốt nghiệp là gì?
+- Sinh viên bị cảnh báo học tập khi nào?
+- Tôi học 3 môn: 3.5 (3 tín chỉ), 4.0 (2 tín chỉ), 2.5 (3 tín chỉ), điểm trung bình là bao nhiêu?
+
+## Hướng phát triển
+
+- Thêm bộ câu hỏi kiểm thử để đo độ chính xác của phần tìm kiếm (retrieval evaluation)
+- Kết hợp tìm theo từ khóa (BM25) với tìm theo ngữ nghĩa (hybrid search)
+- Lưu lịch sử hội thoại vào database, triển khai lên cloud

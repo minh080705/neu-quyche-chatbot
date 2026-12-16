@@ -1,0 +1,23 @@
+n là tổng số phần.
+2. Sinh viên được xếp loại học lực theo điểm trung bình học kỳ, điểm trung bình năm học hoặc điểm trung bình tích lũy theo thang điểm 4 như sau:
+Từ 3,60 đến 4,00: Xuất sắc;
+Từ 3,20 đến 3,59: Giỏi;
+Từ 2,50 đến 3,19: Khá;
+Từ 2,00 đến 2,49: Trung bình;
+Từ 1,00 đến 1,99: Yếu;
+Dưới 1,0: Kém.
+3. Sinh viên được xếp trình độ năm học căn cứ số tín chỉ tích lũy được từ đầu khóa học (gọi là N) và số tín chỉ trung bình một năm học theo kế hoạch học tập chuẩn (gọi là M) tại khoản 6 Điều 2 của Quy chế này, cụ thể như sau:
+a) Trình độ năm thứ nhất: N < M;
+b) Trình độ năm thứ hai: $M \le N < 2M$;
+c) Trình độ năm thứ ba: $2M \le N < 3M$;
+d) Trình độ năm thứ tư: $3M \le N < 4M$;
+đ) Trình độ năm thứ năm: $4M \le N < 5M$.
+Điều 15. Xử lý kết quả học tập theo tín chỉ
+1. Cuối mỗi học kỳ chính, sinh viên bị cảnh báo học tập nếu rơi vào một trong các trường hợp sau:
+a) Tổng số tín chỉ không đạt trong học kỳ vượt quá 50% khối lượng đã đăng kí học trong học kỳ, hoặc tổng số tín chỉ nợ đọng từ đầu khóa học vượt quá 24;
+b) Điểm trung bình học kỳ đạt dưới 0,8 đối với học kỳ đầu của khóa học, dưới 1,0 đối với các học kỳ tiếp theo;
+c) Điểm trung bình tích lũy đạt dưới 1,2 đối với sinh viên trình độ năm thứ nhất, dưới 1,4 đối với sinh viên trình độ năm thứ hai, dưới 1,6 đối với sinh viên trình độ năm thứ ba hoặc dưới 1,8 đối với các năm tiếp theo.
+2. Sinh viên bị buộc thôi học nếu rơi vào một trong các trường hợp sau:
+a) Số lần cảnh báo học tập vượt quá 2 lần liên tiếp hoặc vượt quá 3 lần không liên tiếp;
+b) Nghỉ học không có lý do trong 01 học kỳ chính (không có quyết định nghỉ học tạm thời; không đăng ký học, có khối lượng tín chỉ học tập bằng không/0).
+c) Vượt quá thời gian tối đa được phép học tại Đại học quy định tại khoản 7 Điều 2 của Quy chế này.

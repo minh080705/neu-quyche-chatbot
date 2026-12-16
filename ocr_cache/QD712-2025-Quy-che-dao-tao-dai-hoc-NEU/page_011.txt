@@ -1,0 +1,31 @@
+Phương pháp đánh giá, hình thức đánh giá và trọng số của mỗi điểm thành phần được quy định trong đề cương chi tiết của mỗi học phần;
+- Hình thức đánh giá: trực tiếp hoặc trực tuyến hoặc kết hợp hai hình thức này;
+- Điểm thành phần:
++ Điểm chuyên cần có trọng số $10\%$ đánh giá nhận thức, thái độ và tính chuyên cần trong quá trình học của sinh viên.
++ Điểm đánh giá quá trình có trọng số $40\%$;
++ Điểm thi kết thúc học phần có trọng số $50\%$.
+b) Giảng viên dạy lớp học phần chấm và công bố điểm chuyên cần, điểm đánh giá quá trình công khai với lớp, nhập điểm lên hệ thống trước khi kết thúc giờ lên lớp của học kỳ (hoặc trong buổi học cuối cùng của lớp học phần).
+2. Cách tính điểm thành phần và điểm học phần:
+a) Điểm thành phần được chấm theo thang điểm 10 và làm tròn đến 0,5 điểm;
+b) Điểm học phần là tổng điểm của các điểm thành phần nhân với trọng số tương ứng. Điểm học phần làm tròn đến một chữ số thập phân, sau đó được chuyển thành điểm chữ và chuyển sang thang điểm 4, như sau:
+(i) Loại đạt:
+
+| TT | Thang điểm 10 | Thang điểm chữ | Thang điểm 4 |
+| :---: | :---: | :---: | :---: |
+| 1 | Từ 9,0 đến 10 | A+ | 4,0 |
+| 2 | Từ 8,5 đến 8,9 | A | 4,0 |
+| 3 | Từ 8,0 đến 8,4 | B+ | 3,5 |
+| 4 | Từ 7,0 đến 7,9 | B | 3,0 |
+| 5 | Từ 6,5 đến 6,9 | C+ | 2,5 |
+| 6 | Từ 5,5 đến 6,4 | C | 2,0 |
+| 7 | Từ 5,0 đến 5,4 | D+ | 1,5 |
+| 8 | Từ 4,5 đến 4,9 | D | 1,0 |
+
+(ii) Loại không đạt:
+
+| TT | Thang điểm 10 | Thang điểm chữ | Thang điểm 4 |
+| :---: | :---: | :---: | :---: |
+| 1 | Dưới 4,5 | F | 0,0 |
+
+(iii) Một số trường hợp đặc biệt sử dụng điểm chữ xếp loại, không được tính vào điểm trung bình học tập:
+HT: Điểm chưa hoàn thiện do được phép hoãn thi, kiểm tra;
