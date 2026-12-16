@@ -86,6 +86,32 @@ mkdir tessdata
 curl.exe -L -o tessdata/vie.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/main/vie.traineddata
 ```
 
+## Đánh giá phần tìm kiếm (retrieval)
+
+`eval/questions.json` gồm **25 câu hỏi** viết theo cách sinh viên hay hỏi (diễn đạt khác văn bản gốc),
+mỗi câu ghi sẵn Điều/Phụ lục chứa câu trả lời. Script chỉ đo phần tìm kiếm, không gọi LLM:
+
+```bash
+python -m eval.evaluate_retrieval      # in bảng kết quả, lưu vào eval/results.md
+```
+
+| Chỉ số | Kết quả | Ý nghĩa |
+|---|---|---|
+| Hit@1 | **92%** | Đoạn đứng đầu đã đúng Điều |
+| Hit@3 | **100%** | Đoạn đúng luôn nằm trong top-3 |
+| Hit@5 | **100%** | Agent luôn nhận được đoạn đúng (lấy top-5) |
+| MRR | **0.95** | Đoạn đúng gần như luôn ở vị trí 1 |
+
+Phân tích:
+- 2 câu không đứng đầu ("1 tín chỉ bao nhiêu giờ", "chương trình bao nhiêu tín chỉ") bị **Phụ lục 4**
+  (quy đổi ECTS, cũng nói nhiều về tín chỉ và giờ học) chen lên, đáp án đúng nằm ở vị trí 2–3.
+- Ban đầu câu IELTS bị tính sai vì bộ đáp án thiếu Điều 19 ("Chuẩn đầu ra về ngoại ngữ") — lỗi của
+  **người gán nhãn**, không phải của retriever. Bài học: bộ đáp án cũng cần được kiểm tra.
+- Vì Hit@5 đã 100% nên **chưa cần** hybrid search (BM25). Nếu thêm nhiều văn bản, cần mở rộng bộ câu hỏi và đo lại.
+
+**Hạn chế của phép đo:** 25 câu là ít, và người viết câu hỏi đã đọc văn bản nên kết quả có thể lạc quan hơn
+câu hỏi thật của sinh viên. Phép đo này chưa đánh giá chất lượng câu trả lời cuối cùng của LLM.
+
 ## Tra cứu web (không bắt buộc)
 
 Quy chế đào tạo không có học phí, học bổng, lịch thi... Khi đó agent gọi `search_web`:
