@@ -1,25 +1,30 @@
 """Bước 3: AI Agent.
 
 Agent = LLM + các "công cụ" (tool) mà nó TỰ QUYẾT ĐỊNH khi nào gọi.
-Ở đây agent có 2 công cụ:
+Ở đây agent có 3 công cụ:
   1. search_regulation: tra cứu quy chế (đây là phần RAG)
-  2. calculate_gpa: tính điểm trung bình có trọng số theo tín chỉ
+  2. search_web: tra cứu website chính thức của NEU / Bộ GD&ĐT (khi quy chế không có)
+  3. calculate_gpa: tính điểm trung bình có trọng số theo tín chỉ
 """
 import time
 
 from google.genai import errors, types
 
-from app import config
+from app import config, web_search
 from app.embeddings import get_client
 from app.retriever import Retriever
 
 SYSTEM_PROMPT = """Bạn là trợ lý tra cứu quy chế học vụ cho sinh viên Trường Đại học Kinh tế Quốc dân (NEU).
 
 Quy tắc:
-- Với mọi câu hỏi về quy chế, LUÔN gọi công cụ search_regulation trước khi trả lời.
+- Với mọi câu hỏi về học vụ, LUÔN gọi công cụ search_regulation trước.
+- Chỉ dùng search_web khi search_regulation KHÔNG có thông tin cần thiết
+  (ví dụ: học phí, học bổng, lịch thi, thông báo mới). Quy chế luôn được ưu tiên hơn web.
 - Chỉ trả lời dựa trên nội dung công cụ trả về. Không tự bịa con số, mốc điểm hay thời hạn.
-- Cuối câu trả lời, ghi nguồn dạng: (Nguồn: <tên file>, <Điều X>, trang <N>).
-- Nếu tài liệu không có thông tin, nói rõ là không tìm thấy trong quy chế đã nạp
+- Ghi nguồn cuối câu trả lời:
+  + Từ quy chế: (Nguồn: <tên file>, <Điều X>, trang <N>)
+  + Từ web: (Nguồn web: <link>) và nhắc sinh viên kiểm tra lại vì thông tin trên web có thể đã thay đổi.
+- Nếu cả hai công cụ đều không có thông tin, nói rõ là không tìm thấy
   và gợi ý sinh viên hỏi Phòng Đào tạo / cố vấn học tập.
 - Khi sinh viên đưa điểm và số tín chỉ để tính trung bình, dùng công cụ calculate_gpa.
   Không tự quy đổi điểm chữ sang thang 4 nếu quy chế không nêu rõ cách quy đổi.
@@ -60,7 +65,29 @@ def search_regulation(query: str) -> str:
     return "\n\n---\n\n".join(blocks)
 
 
-# ---- Công cụ 2: tính toán ----------------------------------------------------
+# ---- Công cụ 2: tra cứu web chính thống -------------------------------------
+def search_web(query: str) -> str:
+    """Tìm thông tin trên website chính thức của NEU, Bộ GD&ĐT, Chính phủ.
+    Chỉ dùng khi search_regulation không có thông tin (học phí, học bổng, lịch thi, thông báo...).
+
+    Args:
+        query: Nội dung cần tìm, ví dụ "học phí Đại học Kinh tế Quốc dân năm học 2026-2027".
+
+    Returns:
+        Các đoạn trích từ website kèm link nguồn.
+    """
+    if not config.TAVILY_API_KEY:
+        return "Tính năng tra cứu web chưa được cấu hình (thiếu TAVILY_API_KEY)."
+    try:
+        results = web_search.search_web(query)
+    except Exception as e:  # lỗi mạng / hết hạn mức -> báo cho model, không làm sập chatbot
+        return f"Không tra cứu web được lúc này ({type(e).__name__})."
+    if not results:
+        return "Không tìm thấy kết quả trên các website chính thống."
+    return "\n\n---\n\n".join(f"[{r['title']}]({r['url']})\n{r['content']}" for r in results)
+
+
+# ---- Công cụ 3: tính toán ----------------------------------------------------
 def calculate_gpa(grades: list[float], credits: list[int]) -> str:
     """Tính điểm trung bình có trọng số theo số tín chỉ.
 
@@ -87,7 +114,7 @@ def _new_chat():
         model=config.CHAT_MODEL,
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
-            tools=[search_regulation, calculate_gpa],
+            tools=[search_regulation, search_web, calculate_gpa],
             temperature=0.2,  # thấp -> trả lời ổn định, ít "sáng tạo" lung tung
         ),
     )

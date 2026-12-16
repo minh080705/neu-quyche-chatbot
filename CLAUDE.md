@@ -35,7 +35,9 @@ Khóa VI – Đợt 2, **hạn nộp hồ sơ 23:59 ngày 17/12/2026**. Link Git
 - `app/ocr.py`: OCR PDF bản scan bằng Gemini, mỗi trang 1 file trong `ocr_cache/`
 - `app/embeddings.py`: gọi Gemini embedding, chuẩn hóa vector
 - `app/retriever.py`: tìm kiếm cosine similarity bằng NumPy
-- `app/agent.py`: Gemini + function calling, 2 tool `search_regulation`, `calculate_gpa`
+- `app/agent.py`: Gemini + function calling, 3 tool `search_regulation`, `search_web`, `calculate_gpa`
+- `app/web_search.py`: Tavily, chỉ domain chính thống (neu.edu.vn, moet.gov.vn, chinhphu.vn), lọc link 2 lớp.
+  Google Search grounding của Gemini bị 429 với key miễn phí nên không dùng.
 - `app/main.py`: FastAPI (`/`, `/chat`, `/reset`)
 - `static/index.html`: giao diện chat
 

@@ -2,7 +2,7 @@
 
 Chatbot trả lời câu hỏi của sinh viên về quy chế học vụ Trường Đại học Kinh tế Quốc dân. Câu trả lời dựa trên văn bản quy chế thật và **trích dẫn nguồn** (Điều mấy, trang mấy) để sinh viên tự kiểm tra lại.
 
-**Công nghệ:** Python · FastAPI · Google Gemini (LLM + embedding) · NumPy (vector search) · HTML/JS
+**Công nghệ:** Python · FastAPI · Google Gemini (LLM + embedding) · NumPy (vector search) · Tavily (tra cứu web) · HTML/JS
 
 ## Vì sao cần RAG?
 
@@ -26,7 +26,8 @@ Nếu hỏi thẳng một LLM "NEU yêu cầu bao nhiêu tín chỉ để tốt 
 | `app/ocr.py` | PDF quy chế là **bản scan** (chỉ có ảnh) → dùng Gemini đọc chữ từng trang (OCR), lưu vào `ocr_cache/` để không phải OCR lại |
 | `app/embeddings.py` | Gọi Gemini để biến văn bản thành vector, chuẩn hóa vector |
 | `app/retriever.py` | Tìm kiếm ngữ nghĩa bằng cosine similarity (NumPy) |
-| `app/agent.py` | AI Agent với 2 công cụ: `search_regulation` (RAG) và `calculate_gpa` (tính điểm TB theo tín chỉ). Model **tự quyết định** gọi công cụ nào |
+| `app/agent.py` | AI Agent với 3 công cụ: `search_regulation` (RAG), `search_web` (tra cứu web chính thống) và `calculate_gpa` (tính điểm TB theo tín chỉ). Model **tự quyết định** gọi công cụ nào |
+| `app/web_search.py` | Tìm kiếm bằng Tavily, **chỉ trên domain chính thống** (`neu.edu.vn`, `moet.gov.vn`, `chinhphu.vn`), lọc lại link một lần nữa phía code |
 | `app/main.py` | REST API FastAPI: `POST /chat`, `POST /reset` |
 | `static/index.html` | Giao diện chat |
 
@@ -78,11 +79,23 @@ mkdir tessdata
 curl.exe -L -o tessdata/vie.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/main/vie.traineddata
 ```
 
+## Tra cứu web (không bắt buộc)
+
+Quy chế đào tạo không có học phí, học bổng, lịch thi... Khi đó agent gọi `search_web`:
+
+- **Thứ tự ưu tiên nguồn:** quy chế (đã kiểm chứng) → website chính thống → "không tìm thấy".
+- **Lọc nguồn 2 lớp:** Tavily chỉ tìm trong danh sách domain tin cậy, code kiểm tra lại từng link.
+- Câu trả lời từ web luôn kèm link và nhắc sinh viên kiểm tra lại.
+
+Bật tính năng: lấy key miễn phí tại https://app.tavily.com rồi điền `TAVILY_API_KEY` trong `.env`.
+Không có key thì chatbot vẫn chạy bình thường, chỉ tắt phần tra cứu web.
+
 ## Câu hỏi mẫu
 
 - Điều kiện để được xét tốt nghiệp là gì?
 - Sinh viên bị cảnh báo học tập khi nào?
 - Tôi học 3 môn: 3.5 (3 tín chỉ), 4.0 (2 tín chỉ), 2.5 (3 tín chỉ), điểm trung bình là bao nhiêu?
+- Học phí năm học này của NEU là bao nhiêu? *(cần tra cứu web)*
 
 ## Hướng phát triển
 

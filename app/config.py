@@ -12,6 +12,8 @@ INDEX_DIR = ROOT_DIR / "index"        # Nơi lưu "chỉ mục" sau khi xử lý
 OCR_CACHE_DIR = ROOT_DIR / "ocr_cache"  # Chữ đã OCR từ PDF bản scan (mỗi trang 1 file)
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+# Không bắt buộc: thiếu key thì chatbot vẫn chạy, chỉ tắt tính năng tra cứu web
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
 
 # Tên model có thể thay đổi theo thời gian -> để trong .env cho dễ sửa
 CHAT_MODEL = os.getenv("CHAT_MODEL", "gemini-3.5-flash-lite")
