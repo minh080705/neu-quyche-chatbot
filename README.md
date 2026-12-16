@@ -130,8 +130,38 @@ Không có key thì chatbot vẫn chạy bình thường, chỉ tắt phần tra
 - Tôi học 3 môn: 3.5 (3 tín chỉ), 4.0 (2 tín chỉ), 2.5 (3 tín chỉ), điểm trung bình là bao nhiêu?
 - Học phí năm học này của NEU là bao nhiêu? *(cần tra cứu web)*
 
+## Kiểm thử
+
+```bash
+python -m pytest     # 12 unit test, không gọi API, chạy ~2 giây
+```
+
+Kiểm tra các phần logic dễ sai: nhận dạng tiêu đề "Điều"/"Phụ lục" (kể cả khi OCR in đậm, và không nhận
+nhầm câu dẫn chiếu "theo Điều 5..."), cắt đoạn có chồng lấn, mang "Điều" sang trang sau, tính GPA,
+lọc domain giả mạo (`neu.edu.vn.evil.com`), hàm chấm điểm của bộ đánh giá.
+
+## Đảm bảo "quy chế trước, web sau" bằng code
+
+Ban đầu thứ tự ưu tiên chỉ nằm trong prompt, và khi thử thì model **bỏ qua** bước tra quy chế với câu hỏi
+về học phí. Đã thử đặt ngưỡng điểm tương đồng để chặn web, nhưng đo thực tế thì điểm của câu hỏi trong
+quy chế (0.736–0.831) và ngoài quy chế (0.588–0.742) **chồng lấn nhau**, nên ngưỡng cứng sẽ chặn nhầm.
+Giải pháp: mỗi lần gọi `search_web`, code **luôn tra quy chế trước** và đặt các đoạn quy chế lên đầu kết quả.
+
+## Hạn chế đã biết
+
+- **OCR bằng Tesseract kém hơn Gemini:** 14 trang bị Gemini chặn được OCR bằng Tesseract, có lỗi dấu ở tiêu
+  đề và **bảng IELTS ở Điều 19 bị vỡ**. Bảng quy đổi ở Phụ lục 2A/2B (OCR bằng Gemini) vẫn đúng nên chatbot
+  còn nguồn tốt; cần soát lại bằng tay các trang này.
+- **Model nhỏ đôi khi thêm kiến thức chung** ("thông thường ở các trường...") dù prompt đã cấm; câu trả lời
+  vẫn nói rõ quy chế không quy định. Cần đánh giá thêm chất lượng câu trả lời cuối (hiện chỉ đo retrieval).
+- **Chậm (10–50 giây/câu)** do gói miễn phí của Gemini hay quá tải; đã có cơ chế tự thử lại.
+- **Lịch sử hội thoại lưu trong RAM**, khởi động lại server là mất; chưa triển khai lên cloud.
+- **Bộ đánh giá nhỏ** (25 câu, do người đã đọc văn bản viết) nên kết quả có thể lạc quan.
+
 ## Hướng phát triển
 
-- Thêm bộ câu hỏi kiểm thử để đo độ chính xác của phần tìm kiếm (retrieval evaluation)
-- Kết hợp tìm theo từ khóa (BM25) với tìm theo ngữ nghĩa (hybrid search)
+- Mở rộng bộ đánh giá bằng câu hỏi thật của sinh viên; đo thêm chất lượng câu trả lời (LLM-as-judge)
+- Soát lại OCR các trang dùng Tesseract, nhất là các bảng
+- Nạp thêm văn bản: quy định học bổng, đánh giá rèn luyện, quy chế công tác sinh viên
+- Hybrid search (BM25 + embedding) khi số văn bản tăng lên
 - Lưu lịch sử hội thoại vào database, triển khai lên cloud

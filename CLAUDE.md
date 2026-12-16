@@ -38,6 +38,9 @@ Khóa VI – Đợt 2, **hạn nộp hồ sơ 23:59 ngày 17/12/2026**. Link Git
 - `app/agent.py`: Gemini + function calling, 3 tool `search_regulation`, `search_web`, `calculate_gpa`
 - `app/web_search.py`: Tavily, chỉ domain chính thống (neu.edu.vn, moet.gov.vn, chinhphu.vn), lọc link 2 lớp.
   Google Search grounding của Gemini bị 429 với key miễn phí nên không dùng.
+- `search_web` luôn tra quy chế trước (top-3) rồi mới tra web — ép thứ tự ưu tiên bằng code vì model hay bỏ qua prompt.
+- `eval/`: 25 câu hỏi + script đo Hit@k/MRR (`python -m eval.evaluate_retrieval`); hiện Hit@1 92%, Hit@5 100%.
+- `tests/`: 12 unit test không gọi API (`python -m pytest`).
 - `app/main.py`: FastAPI (`/`, `/chat`, `/reset`)
 - `static/index.html`: giao diện chat
 

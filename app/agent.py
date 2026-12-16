@@ -20,7 +20,11 @@ Quy tắc:
 - Với mọi câu hỏi về học vụ, LUÔN gọi công cụ search_regulation trước.
 - Chỉ dùng search_web khi search_regulation KHÔNG có thông tin cần thiết
   (ví dụ: học phí, học bổng, lịch thi, thông báo mới). Quy chế luôn được ưu tiên hơn web.
+  Kết quả search_web có kèm "ĐOẠN QUY CHẾ LIÊN QUAN": nếu các đoạn này đã trả lời được, dùng chúng
+  và trích nguồn quy chế; nếu quy chế và web mâu thuẫn, nói rõ và ưu tiên quy chế.
 - Chỉ trả lời dựa trên nội dung công cụ trả về. Không tự bịa con số, mốc điểm hay thời hạn.
+  KHÔNG dùng kiến thức chung hay "thông lệ ở các trường" để lấp chỗ trống: phần nào nguồn không nói,
+  hãy nói thẳng là chưa tìm thấy. Chỉ trích những link xuất hiện trong kết quả công cụ.
 - Nếu các nguồn đưa ra NHIỀU con số khác nhau (ví dụ điểm chuẩn theo từng phương thức xét tuyển,
   học phí theo từng chương trình), liệt kê đủ kèm điều kiện của từng con số, KHÔNG tự chọn một số.
 - Ghi nguồn cuối câu trả lời:
@@ -55,7 +59,10 @@ def search_regulation(query: str) -> str:
     Returns:
         Các đoạn trích quy chế kèm nguồn (file, Điều, trang).
     """
-    results = _get_retriever().search(query)
+    return _format_regulation(_get_retriever().search(query))
+
+
+def _format_regulation(results: list[dict]) -> str:
     blocks = []
     for r in results:
         where = f"{r['source']}"
@@ -78,15 +85,24 @@ def search_web(query: str) -> str:
     Returns:
         Các đoạn trích từ website kèm link nguồn.
     """
+    # "Quy chế trước, web sau" được ĐẢM BẢO bằng code, không chỉ dựa vào lời dặn trong prompt:
+    # model đôi khi gọi thẳng search_web, nên ở đây luôn tra quy chế trước và đặt lên đầu.
+    regulation = _format_regulation(_get_retriever().search(query, top_k=3))
+    parts = ["## ĐOẠN QUY CHẾ LIÊN QUAN (ưu tiên dùng nếu đã trả lời được câu hỏi)\n" + regulation]
+
     if not config.TAVILY_API_KEY:
-        return "Tính năng tra cứu web chưa được cấu hình (thiếu TAVILY_API_KEY)."
+        parts.append("## WEB\nTính năng tra cứu web chưa được cấu hình (thiếu TAVILY_API_KEY).")
+        return "\n\n".join(parts)
     try:
         results = web_search.search_web(query)
     except Exception as e:  # lỗi mạng / hết hạn mức -> báo cho model, không làm sập chatbot
-        return f"Không tra cứu web được lúc này ({type(e).__name__})."
-    if not results:
-        return "Không tìm thấy kết quả trên các website chính thống."
-    return "\n\n---\n\n".join(f"[{r['title']}]({r['url']})\n{r['content']}" for r in results)
+        results = None
+        parts.append(f"## WEB\nKhông tra cứu web được lúc này ({type(e).__name__}).")
+    if results is not None:
+        web = "\n\n---\n\n".join(f"[{r['title']}]({r['url']})\n{r['content']}" for r in results)
+        parts.append("## KẾT QUẢ WEB (nguồn chính thống)\n"
+                     + (web or "Không tìm thấy kết quả trên các website chính thống."))
+    return "\n\n".join(parts)
 
 
 # ---- Công cụ 3: tính toán ----------------------------------------------------
