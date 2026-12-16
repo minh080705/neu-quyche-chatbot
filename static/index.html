@@ -32,7 +32,7 @@
     <p class="hint">Thử hỏi: "Điều kiện để được xét tốt nghiệp là gì?"</p>
   </div>
   <form id="form">
-    <input id="input" placeholder="Nhập câu hỏi về quy chế..." autocomplete="off">
+    <input id="input" placeholder="Nhập câu hỏi về quy chế..." autocomplete="off" maxlength="2000">
     <button id="send">Gửi</button>
   </form>
 </main>
@@ -73,7 +73,8 @@
         const safe = data.answer.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         pending.innerHTML = safe.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
       } else {
-        pending.textContent = 'Lỗi: ' + data.detail;
+        // detail là chuỗi (lỗi của mình) hoặc mảng (lỗi kiểm tra dữ liệu 422 của FastAPI)
+        pending.textContent = 'Lỗi: ' + (Array.isArray(data.detail) ? 'câu hỏi không hợp lệ (tối đa 2000 ký tự).' : data.detail);
       }
     } catch (err) {
       pending.textContent = 'Không kết nối được tới server.';
@@ -86,7 +87,7 @@
     await fetch('/reset', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ session_id: sessionId, message: '' })
+      body: JSON.stringify({ session_id: sessionId })
     });
     sessionId = crypto.randomUUID();
     log.innerHTML = '<p class="hint">Đã bắt đầu cuộc trò chuyện mới.</p>';

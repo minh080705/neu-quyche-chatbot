@@ -6,7 +6,9 @@ Agent = LLM + các "công cụ" (tool) mà nó TỰ QUYẾT ĐỊNH khi nào g�
   2. search_web: tra cứu website chính thức của NEU / Bộ GD&ĐT (khi quy chế không có)
   3. calculate_gpa: tính điểm trung bình có trọng số theo tín chỉ
 """
+import threading
 import time
+from collections import OrderedDict
 
 from google.genai import errors, types
 
@@ -118,13 +120,33 @@ def calculate_gpa(grades: list[float], credits: list[int]) -> str:
     """
     if len(grades) != len(credits) or not grades:
         return "Lỗi: số lượng điểm và số tín chỉ phải bằng nhau và khác 0."
+    if any(c <= 0 for c in credits):
+        return "Lỗi: số tín chỉ của mỗi học phần phải lớn hơn 0."
+    if any(g < 0 for g in grades):
+        return "Lỗi: điểm không được âm."
     total_credits = sum(credits)
     avg = sum(g * c for g, c in zip(grades, credits)) / total_credits
     return f"Điểm trung bình = {avg:.2f} trên tổng {total_credits} tín chỉ."
 
 
 # ---- Quản lý hội thoại ------------------------------------------------------
-_sessions = {}
+# Lưu trong RAM, tối đa MAX_SESSIONS cuộc trò chuyện: quá số này thì bỏ cuộc lâu không dùng nhất
+# (kiểu LRU), để không ai có thể làm đầy bộ nhớ bằng cách tạo vô số session_id.
+MAX_SESSIONS = 200
+_sessions: "OrderedDict[str, tuple]" = OrderedDict()
+_sessions_lock = threading.Lock()
+
+
+def _get_session(session_id: str):
+    """Trả về (chat, lock) của session; tạo mới nếu chưa có."""
+    with _sessions_lock:
+        if session_id in _sessions:
+            _sessions.move_to_end(session_id)  # vừa dùng -> đưa về cuối (mới nhất)
+        else:
+            _sessions[session_id] = (_new_chat(), threading.Lock())
+            if len(_sessions) > MAX_SESSIONS:
+                _sessions.popitem(last=False)  # bỏ session cũ nhất
+        return _sessions[session_id]
 
 
 def _new_chat():
@@ -140,20 +162,26 @@ def _new_chat():
 
 def ask(session_id: str, message: str) -> str:
     """Gửi câu hỏi; SDK tự lo việc model gọi tool rồi trả lời tiếp."""
-    chat = _sessions.get(session_id)
-    if chat is None:
-        chat = _sessions[session_id] = _new_chat()
-    for attempt in range(4):
-        try:
-            response = chat.send_message(message)
-            return response.text or "Xin lỗi, mình chưa trả lời được câu này."
-        except errors.APIError as e:
-            # 503 = model đang quá tải, 429 = vượt giới hạn gói miễn phí -> chờ rồi thử lại
-            if e.code not in (429, 503):
-                raise
-            time.sleep(3 * (attempt + 1))
+    chat, lock = _get_session(session_id)
+    attempts = 4
+    with lock:  # 2 request cùng lúc của 1 session không được chen vào lịch sử hội thoại của nhau
+        for attempt in range(attempts):
+            try:
+                response = chat.send_message(message)
+                return response.text or "Xin lỗi, mình chưa trả lời được câu này."
+            except errors.APIError as e:
+                # 429 = vượt giới hạn gói miễn phí, 5xx = máy chủ quá tải/lỗi tạm thời -> thử lại
+                if e.code != 429 and e.code < 500:
+                    raise
+            except RuntimeError:
+                raise                  # lỗi cấu hình (thiếu key, chưa có chỉ mục) -> báo ngay
+            except Exception:
+                pass                   # lỗi mạng tạm thời -> thử lại
+            if attempt < attempts - 1:
+                time.sleep(3 * (attempt + 1))
     return "Hệ thống AI đang quá tải, bạn vui lòng thử lại sau ít phút."
 
 
 def reset(session_id: str) -> None:
-    _sessions.pop(session_id, None)
+    with _sessions_lock:
+        _sessions.pop(session_id, None)

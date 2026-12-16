@@ -88,3 +88,32 @@ def test_first_correct_rank():
                {"article": "Điều 2", "page": 4}]
     assert first_correct_rank(results, ["Điều 2"]) == 3
     assert first_correct_rank(results, ["Điều 99"]) is None
+
+
+# ---- Các lỗi tìm được khi tự review (vòng 1) ---------------------------------------
+import pytest
+
+
+def test_gpa_tin_chi_bang_0_khong_lam_sap():
+    # Trước khi sửa: ZeroDivisionError
+    assert calculate_gpa([3.0], [0]).startswith("Lỗi")
+    assert calculate_gpa([3.0, 2.0], [3, -3]).startswith("Lỗi")
+
+
+def test_gpa_diem_am_bi_tu_choi():
+    assert calculate_gpa([-1.0], [3]).startswith("Lỗi")
+
+
+def test_split_long_overlap_qua_lon_bao_loi_thay_vi_lap_vo_han():
+    with pytest.raises(ValueError):
+        split_long("x" * 50, size=10, overlap=10)
+
+
+def test_make_chunks_khong_mang_dieu_sang_file_khac():
+    pages = [
+        {"source": "quy-che.pdf", "page": 1, "text": "Điều 27. Điều khoản thi hành\nHiệu lực..."},
+        {"source": "hoc-bong.pdf", "page": 1, "text": "QUY ĐỊNH HỌC BỔNG\nPhần mở đầu chưa có Điều nào"},
+    ]
+    chunks = make_chunks(pages)
+    assert chunks[-1]["source"] == "hoc-bong.pdf"
+    assert chunks[-1]["article"] is None   # trước khi sửa: bị gán nhầm "Điều 27"

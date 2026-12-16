@@ -30,27 +30,39 @@ def embed_texts(texts: list[str], task_type: str, batch_size: int = 50) -> np.nd
       - "RETRIEVAL_DOCUMENT" khi embed tài liệu
       - "RETRIEVAL_QUERY"    khi embed câu hỏi của người dùng
     """
-    client = get_client()
+    if not texts:
+        raise ValueError("Không có văn bản nào để tạo embedding")
     vectors = []
     for i in range(0, len(texts), batch_size):
-        batch = texts[i:i + batch_size]
-        for attempt in range(5):
-            try:
-                resp = client.models.embed_content(
-                    model=config.EMBED_MODEL,
-                    contents=batch,
-                    config=types.EmbedContentConfig(task_type=task_type),
-                )
-                break
-            except errors.APIError as e:
-                # Gói miễn phí giới hạn số lượt/phút (429) -> chờ hết phút rồi thử lại
-                if e.code != 429 or attempt == 4:
-                    raise
-                print("  Vượt giới hạn embedding/phút của gói miễn phí, chờ 60s...")
-                time.sleep(60)
+        resp = _embed_with_retry(texts[i:i + batch_size], task_type)
         vectors.extend(e.values for e in resp.embeddings)
 
     matrix = np.array(vectors, dtype=np.float32)
     # Chuẩn hóa để tích vô hướng = cosine similarity
     norms = np.linalg.norm(matrix, axis=1, keepdims=True)
     return matrix / np.clip(norms, 1e-12, None)
+
+
+def _embed_with_retry(batch: list[str], task_type: str, attempts: int = 5):
+    """Gọi API embedding, tự thử lại khi gặp lỗi tạm thời."""
+    client = get_client()  # lấy ngoài try: thiếu API key thì báo lỗi ngay, không thử lại
+    for attempt in range(attempts):
+        try:
+            return client.models.embed_content(
+                model=config.EMBED_MODEL,
+                contents=batch,
+                config=types.EmbedContentConfig(task_type=task_type),
+            )
+        except errors.APIError as e:
+            if e.code == 429:    # gói miễn phí giới hạn số lượt/phút -> chờ hết phút
+                wait = 60
+                print("  Vượt giới hạn embedding/phút của gói miễn phí, chờ 60s...")
+            elif e.code >= 500:  # máy chủ Google lỗi tạm thời / quá tải
+                wait = 3 * (attempt + 1)
+            else:                # lỗi do mình (sai key, sai tên model...) -> thử lại cũng vô ích
+                raise
+        except Exception:        # lỗi mạng (mất kết nối, timeout...)
+            wait = 3 * (attempt + 1)
+        if attempt == attempts - 1:
+            raise RuntimeError("Không gọi được API embedding sau nhiều lần thử")
+        time.sleep(wait)

@@ -44,6 +44,8 @@ def read_documents(data_dir: Path) -> list[dict]:
 
 def split_long(text: str, size: int, overlap: int) -> list[str]:
     """Cắt đoạn dài thành các mảnh nhỏ có phần chồng lấn để không mất ngữ cảnh."""
+    if not 0 <= overlap < size:  # overlap >= size thì `start` không bao giờ tiến lên -> lặp vô hạn
+        raise ValueError(f"Cần 0 <= CHUNK_OVERLAP < CHUNK_SIZE (đang là {overlap} và {size})")
     if len(text) <= size:
         return [text]
     pieces, start = [], 0
@@ -62,8 +64,10 @@ def make_chunks(pages: list[dict]) -> list[dict]:
     Mỗi chunk nhớ lại: thuộc file nào, trang nào, Điều mấy -> để trích dẫn nguồn.
     """
     chunks = []
-    current_article = None
+    current_article, current_source = None, None
     for page in pages:
+        if page["source"] != current_source:  # sang file mới -> không mang "Điều" của file cũ sang
+            current_article, current_source = None, page["source"]
         text = re.sub(r"[ \t]+", " ", page["text"])
         # Tách trang thành các phần, mỗi phần bắt đầu bằng "Điều X"
         positions = [m.start() for m in ARTICLE_PATTERN.finditer(text)]
